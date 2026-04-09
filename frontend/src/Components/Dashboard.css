@@ -1,15 +1,12 @@
-.dashboard-container {
-  margin: 50px auto;
-  width: 500px;
+.dashboard {
+  max-width: 600px;
+  margin: 0 auto;
   padding: 20px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  background-color: #fff;
+  text-align: center;
 }
 
-.navbar {
-  background-color: #4caf50;
-  padding: 15px;
-  color: white;
-  font-size: 24px;
+.dashboard button {
+  padding: 10px 20px;
+  margin-top: 20px;
+  cursor: pointer;
 }

@@ -1,26 +1,34 @@
-import React, { useState } from 'react';
-import Login from './components/Login';
-import Signup from './components/Signup';
-import Dashboard from './components/Dashboard';
-import './App.css';
+import React, { useState } from "react";
+import Login from "./components/Login";
+import Signup from "./components/Signup";
+import Dashboard from "./components/Dashboard";
+import "./App.css";
 
 function App() {
-  const [user, setUser] = useState(null); // Stores logged-in user
-  const [isSigningUp, setIsSigningUp] = useState(false); // Toggle between login/signup
+  const [user, setUser] = useState(null);
+  const [showSignup, setShowSignup] = useState(false);
+
+  const handleLogin = (username) => {
+    setUser(username);
+  };
+
+  const handleLogout = () => {
+    setUser(null);
+    setShowSignup(false);
+  };
 
   return (
     <div className="App">
-      {!user ? (
-        <div className="auth-container">
-          {isSigningUp ? (
-            <Signup setUser={setUser} switchToLogin={() => setIsSigningUp(false)} />
+      {!user && (
+        <>
+          {showSignup ? (
+            <Signup onSignupSuccess={handleLogin} switchToLogin={() => setShowSignup(false)} />
           ) : (
-            <Login setUser={setUser} switchToSignup={() => setIsSigningUp(true)} />
+            <Login onLoginSuccess={handleLogin} switchToSignup={() => setShowSignup(true)} />
           )}
-        </div>
-      ) : (
-        <Dashboard user={user} />
+        </>
       )}
+      {user && <Dashboard username={user} onLogout={handleLogout} />}
     </div>
   );
 }
