@@ -1,33 +1,16 @@
 import React, { useState } from 'react';
-import Login from './components/Login';
-import Dashboard from './components/Dashboard';
+import './styles/App.css';
+import Login from './Login';
+import Dashboard from './Dashboard';
+import Navbar from './Navbar';
 
 function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [user, setUser] = useState(null);
 
-  const handleLogin = (username, password) => {
-    // Demo authentication
-    if (username === 'admin' && password === 'password') {
-      setUser({ username });
-      setIsAuthenticated(true);
-    } else {
-      alert('Invalid credentials!');
-    }
-  };
-
-  const handleLogout = () => {
-    setUser(null);
-    setIsAuthenticated(false);
-  };
-
   return (
-    <div>
-      {isAuthenticated ? (
-        <Dashboard user={user} onLogout={handleLogout} />
-      ) : (
-        <Login onLogin={handleLogin} />
-      )}
+    <div className="App">
+      <Navbar />
+      {user ? <Dashboard user={user} /> : <Login setUser={setUser} />}
     </div>
   );
 }

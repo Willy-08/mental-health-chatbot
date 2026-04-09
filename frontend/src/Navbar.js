@@ -1,11 +1,10 @@
 import React from 'react';
-import '../styles/Dashboard.css';
+import './styles/Dashboard.css';
 
-function Navbar({ onLogout }) {
+function Navbar() {
   return (
     <nav className="navbar">
-      <h2>AI Chatbot Dashboard</h2>
-      <button className="logout-btn" onClick={onLogout}>Logout</button>
+      <h1>Mental Health Chatbot</h1>
     </nav>
   );
 }

@@ -1,16 +1,11 @@
 import React from 'react';
-import Navbar from './Navbar';
-import '../styles/Dashboard.css';
+import './styles/Dashboard.css';
 
-function Dashboard({ user, onLogout }) {
+function Dashboard({ user }) {
   return (
-    <div>
-      <Navbar onLogout={onLogout} />
-      <div className="dashboard-container">
-        <h1>Welcome, {user.username}!</h1>
-        <p>This is your AI Mental Health Chatbot dashboard.</p>
-        <p>You can integrate your chatbot here with live chat functionality.</p>
-      </div>
+    <div className="dashboard-container">
+      <h2>Welcome, {user.name}!</h2>
+      <p>This is your mental health dashboard.</p>
     </div>
   );
 }
