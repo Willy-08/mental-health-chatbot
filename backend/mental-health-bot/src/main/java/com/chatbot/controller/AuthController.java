@@ -17,19 +17,28 @@ public class AuthController {
 
     @PostMapping("/signup")
     public String signup(@RequestBody User user) {
-        if(userRepository.findByUsername(user.getUsername()).isPresent()){
+
+        Optional<User> existingUser = userRepository.findByUsername(user.getUsername());
+
+        if(existingUser.isPresent()){
             return "Username already exists";
         }
+
         userRepository.save(user);
         return "Signup successful";
     }
 
     @PostMapping("/login")
     public String login(@RequestBody User user){
+
         Optional<User> existingUser = userRepository.findByUsername(user.getUsername());
-        if(existingUser.isPresent() && existingUser.get().getPassword().equals(user.getPassword())){
+
+        if(existingUser.isPresent() &&
+           existingUser.get().getPassword().equals(user.getPassword())){
+
             return "Login successful";
         }
+
         return "Invalid credentials";
     }
 }
