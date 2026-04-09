@@ -1,16 +1,26 @@
 import React, { useState } from 'react';
-import './styles/App.css';
-import Login from './Login';
-import Dashboard from './Dashboard';
-import Navbar from './Navbar';
+import Login from './components/Login';
+import Signup from './components/Signup';
+import Dashboard from './components/Dashboard';
+import './App.css';
 
 function App() {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(null); // Stores logged-in user
+  const [isSigningUp, setIsSigningUp] = useState(false); // Toggle between login/signup
 
   return (
     <div className="App">
-      <Navbar />
-      {user ? <Dashboard user={user} /> : <Login setUser={setUser} />}
+      {!user ? (
+        <div className="auth-container">
+          {isSigningUp ? (
+            <Signup setUser={setUser} switchToLogin={() => setIsSigningUp(false)} />
+          ) : (
+            <Login setUser={setUser} switchToSignup={() => setIsSigningUp(true)} />
+          )}
+        </div>
+      ) : (
+        <Dashboard user={user} />
+      )}
     </div>
   );
 }
